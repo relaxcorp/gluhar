@@ -1,0 +1,17 @@
+{
+  "discord": {
+    "client_id": "",
+    "client_secret": "",
+    "scopes": [
+      "rpc"
+    ]
+  },
+  "link": {
+    "heals": true,
+    "ping_hold_ms": 1500,
+    "ping_fast_ms": 2000
+  },
+  "hotkey": "Ctrl+Alt+R",
+  "show_monitor": false,
+  "turbo": false
+}
