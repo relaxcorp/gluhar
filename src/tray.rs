@@ -138,8 +138,8 @@ pub fn run() {
 
     // «Турбо» (ETW) работает только с правами администратора. Включён, а прав нет -
     // перезапускаемся через видимый UAC (мьютекс ещё не взят, так что передача чистая).
-    if cfg.turbo && !crate::elevate::is_elevated() {
-        crate::elevate::relaunch_as_admin();
+    // нажали "Нет" в UAC - не выходим, а работаем дальше по пингу (иначе программа не запустится вовсе)
+    if cfg.turbo && !crate::elevate::is_elevated() && crate::elevate::relaunch_as_admin() {
         return;
     }
 
@@ -315,9 +315,12 @@ pub fn run() {
                                     crate::etw::start(sh.clone());
                                 } else {
                                     sh.journal.line("Турбо требует прав администратора - перезапускаю с UAC");
-                                    crate::elevate::relaunch_as_admin();
-                                    sh.quit.store(true, Ordering::Relaxed);
-                                    PostQuitMessage(0);
+                                    if crate::elevate::relaunch_as_admin() {
+                                        sh.quit.store(true, Ordering::Relaxed);
+                                        PostQuitMessage(0);
+                                    } else {
+                                        sh.journal.line("права не дали - Турбо не включён, работаю по пингу");
+                                    }
                                 }
                             } else {
                                 crate::etw::stop(&sh);

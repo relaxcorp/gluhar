@@ -252,11 +252,11 @@ unsafe fn run_window() {
         SendMessageW(turbo, BM_SETCHECK, cfg.turbo as WPARAM, 0);
     }
 
-    mk("STATIC", "Приложение Discord - обычно менять не нужно", WS_CHILD | WS_VISIBLE, 24, 246, 410, 20, -1);
+    mk("STATIC", "Приложение Discord (гайд: трей, Настройка Discord)", WS_CHILD | WS_VISIBLE, 24, 246, 410, 20, -1);
     mk("STATIC", "client id", WS_CHILD | WS_VISIBLE, 24, 272, 410, 18, -1);
     let idf = mk("EDIT", &cfg.discord.client_id, edit_base, 24, 292, 410, 26, -1);
     ID_EDIT.store(idf as isize, Ordering::Relaxed);
-    mk("STATIC", "client secret (пусто = вход без секрета, PKCE)", WS_CHILD | WS_VISIBLE, 24, 326, 410, 18, -1);
+    mk("STATIC", "client secret", WS_CHILD | WS_VISIBLE, 24, 326, 410, 18, -1);
     let sec = mk("EDIT", &cfg.discord.client_secret, edit_base | ES_PASSWORD as u32, 24, 346, 410, 26, -1);
     SECRET_EDIT.store(sec as isize, Ordering::Relaxed);
 
